@@ -1,0 +1,249 @@
+/* =====================================================================
+   CARTA PARA SABRINA — estilos
+   Paleta: creme, bege, amarelo envelhecido, rosa-claro, vermelho suave
+   ===================================================================== */
+:root {
+  --fundo: #fdf6f4;
+  --rosa: #f6d6d6;
+  --rosa-escuro: #e9a9ae;
+  --vermelho: #c9444f;
+  --vinho: #8d2f3b;
+  --creme: #f7ecd2;
+  --bege: #e8d5ae;
+  --tinta: #5a3a33;
+  /* Fonte manuscrita: usa fonts/manuscrita.woff2 se você colocar (opcional);
+     senão, a melhor fonte manuscrita que o aparelho tiver. */
+  --fonte: 'Carta', 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Apple Chancery',
+           'Lucida Handwriting', 'Brush Script MT', cursive;
+}
+
+@font-face {
+  font-family: 'Carta';
+  src: url('fonts/manuscrita.woff2') format('woff2'), url('fonts/manuscrita.ttf') format('truetype');
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: var(--fonte);
+  color: var(--tinta);
+  background: radial-gradient(ellipse at 50% 30%, #fffafa 0%, var(--fundo) 55%, #f8e6e6 100%);
+  overflow: hidden;
+}
+
+/* ---------- Corações flutuando ---------- */
+.coracoes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.coracao {
+  position: absolute; bottom: -40px; left: var(--l);
+  font-size: var(--s); color: var(--c); opacity: 0;
+  animation: subir var(--d) linear var(--atraso) infinite;
+}
+@keyframes subir {
+  0%   { transform: translate(0, 0) rotate(-10deg); opacity: 0; }
+  10%  { opacity: .55; }
+  50%  { transform: translate(18px, -55vh) rotate(10deg); }
+  90%  { opacity: .35; }
+  100% { transform: translate(-12px, -115vh) rotate(-8deg); opacity: 0; }
+}
+
+/* ---------- TELA 1: envelope ---------- */
+.tela-inicial {
+  position: fixed; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
+  transition: opacity .9s ease, transform .9s ease;
+}
+.tela-inicial.saindo { opacity: 0; transform: scale(1.06); pointer-events: none; }
+
+.envelope-btn {
+  --w: min(78vw, 340px);
+  background: none; border: 0; cursor: pointer; padding: 0; display: block;
+  animation: entrar 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.envelope-btn:focus-visible { outline: 3px solid var(--rosa-escuro); outline-offset: 14px; border-radius: 8px; }
+
+.envelope {
+  position: relative; display: block;
+  width: var(--w); height: calc(var(--w) * .66);
+  perspective: 900px;
+  filter: drop-shadow(0 18px 20px rgba(120, 60, 60, .24));
+  animation: flutuar 4.5s ease-in-out 1.4s infinite;
+}
+.envelope > span { display: block; position: absolute; }
+
+.env-back { inset: 0; background: #ebc0c2; border-radius: 6px; z-index: 0; }
+
+.env-papel {
+  left: 7%; right: 7%; top: 8%; bottom: 6%; z-index: 2;
+  background: linear-gradient(135deg, #fbf1da, #f1e0b8);
+  border-radius: 3px; padding: 16% 12% 0;
+  box-shadow: 0 1px 4px rgba(90, 50, 40, .2);
+  transition: transform 1s cubic-bezier(.4, 0, .2, 1) .55s;
+}
+.env-papel i { display: block; height: 2px; margin-bottom: 9px; background: rgba(150, 100, 80, .25); border-radius: 2px; }
+.env-papel i:nth-child(2) { width: 80%; }
+.env-papel i:nth-child(3) { width: 55%; }
+
+.env-frente {
+  inset: 0; z-index: 3; border-radius: 6px;
+  background: linear-gradient(160deg, #f8dedf, #ecbcbf);
+  -webkit-clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+          clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.env-aba {
+  left: 0; top: 0; width: 100%; height: 56%; z-index: 4;
+  background: linear-gradient(180deg, #e4a3a9, #f1c3c5);
+  -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+          clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .8s ease-in-out, z-index 0s .4s;
+}
+.env-selo {
+  left: 50%; top: 56%; z-index: 5; transform: translate(-50%, -50%);
+  width: calc(var(--w) * .17); height: calc(var(--w) * .17); border-radius: 50%;
+  display: grid !important; place-items: center;
+  font-size: calc(var(--w) * .09); color: #ffe9e6;
+  background: radial-gradient(circle at 35% 30%, #e0626c, #b73a46);
+  box-shadow: 0 2px 6px rgba(120, 30, 40, .4);
+  transition: opacity .3s;
+  animation: pulso 2s ease-in-out infinite;
+}
+/* Estado "aberto" */
+.envelope.aberto .env-aba { transform: rotateX(180deg); z-index: 1; }
+.envelope.aberto .env-papel { transform: translateY(-62%); }
+.envelope.aberto .env-selo { opacity: 0; animation: none; }
+
+.chamada {
+  font-size: clamp(1.5rem, 5.6vw, 2rem); color: var(--vermelho); text-align: center; padding: 0 16px;
+  animation: entrar 1.2s ease .8s both, respirar 2.6s ease-in-out 2s infinite;
+}
+
+@keyframes entrar { from { opacity: 0; transform: translateY(26px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes pulso { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
+@keyframes respirar { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+
+/* ---------- TELA 2: cena ---------- */
+.cena {
+  position: fixed; inset: 0; z-index: 1; overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s;
+}
+.cena.ativa { opacity: 1; visibility: visible; transition: opacity .9s ease; }
+
+.palco {
+  position: relative; min-height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 28px 16px;
+}
+
+/* ---------- A carta (papel envelhecido) ---------- */
+.carta {
+  position: relative; z-index: 5; flex-shrink: 0;
+  width: min(560px, 100%); height: min(84vh, 780px);
+  border-radius: 4px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 12%, rgba(255, 255, 255, .55), transparent 55%),
+    radial-gradient(ellipse at 85% 92%, rgba(190, 150, 80, .30), transparent 60%),
+    linear-gradient(135deg, #f9eed6, #f0dfb6);
+  box-shadow: inset 0 0 46px rgba(170, 120, 50, .30), 0 4px 10px rgba(90, 50, 40, .15), 0 26px 46px -14px rgba(90, 50, 40, .45);
+  opacity: 0;
+}
+@supports (height: 1dvh) { .carta { height: min(84dvh, 780px); } }
+.cena.ativa .carta { animation: cartaEntra 1.3s cubic-bezier(.2, .8, .2, 1) .15s both; }
+@keyframes cartaEntra {
+  from { opacity: 0; transform: translateY(70px) scale(.9) rotate(-1.5deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Margem interna decorativa (borda dupla) */
+.carta::before, .carta::after { content: ""; position: absolute; pointer-events: none; z-index: 2; }
+.carta::before { inset: 12px; border: 1.5px solid rgba(160, 110, 60, .55); border-radius: 2px; }
+.carta::after  { inset: 17px; border: 1px dotted rgba(160, 110, 60, .5); border-radius: 2px; }
+
+/* Corações nos quatro cantos */
+.canto {
+  position: absolute; z-index: 3; width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: 50%; background: #f5e6c4; color: var(--vermelho); font-size: 13px; line-height: 1;
+  font-family: system-ui, sans-serif;
+}
+.c1 { top: 0; left: 0; } .c2 { top: 0; right: 0; } .c3 { bottom: 0; left: 0; } .c4 { bottom: 0; right: 0; }
+
+/* Área do texto (rola dentro do papel) */
+.carta-rolagem {
+  position: absolute; inset: 22px 20px; z-index: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px 22px 28px; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: rgba(160, 110, 60, .5) transparent;
+}
+.carta-rolagem::-webkit-scrollbar { width: 5px; }
+.carta-rolagem::-webkit-scrollbar-thumb { background: rgba(160, 110, 60, .45); border-radius: 4px; }
+.carta-rolagem:focus-visible { outline: 2px solid rgba(201, 68, 79, .4); outline-offset: -4px; }
+
+.titulo { font-weight: normal; font-size: clamp(1.7rem, 6.4vw, 2.4rem); line-height: 1.2; color: var(--vinho); text-align: center; }
+.ornamento { text-align: center; color: var(--vermelho); opacity: .75; margin: 8px 0 18px; font-size: 1rem; letter-spacing: .3em; }
+
+.mensagem p {
+  font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.7; margin-bottom: 1.1em;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.mensagem .destaque { text-align: center; color: var(--vermelho); font-size: clamp(1.2rem, 4.8vw, 1.5rem); }
+.final { text-align: center; color: var(--vinho); font-size: clamp(1.3rem, 5vw, 1.6rem); margin-top: .8em; }
+
+/* ---------- Fotos Polaroid ---------- */
+.fotos { display: contents; } /* no computador, cada foto se posiciona em relação ao palco */
+.polaroid {
+  position: absolute; left: var(--x); top: var(--y); z-index: 2;
+  width: clamp(120px, 13vw, 190px); margin: 0;
+  padding: 8px 8px 30px; background: #fffdfa;
+  box-shadow: 0 8px 18px rgba(80, 40, 40, .28), 0 1px 3px rgba(80, 40, 40, .22);
+  transform: rotate(var(--r)); opacity: 0;
+}
+.cena.ativa .polaroid { animation: fotoEntra .9s cubic-bezier(.2, .9, .3, 1.1) var(--atraso) both; }
+@keyframes fotoEntra {
+  from { opacity: 0; transform: translateY(40px) scale(.7) rotate(calc(var(--r) * 3)); }
+  to   { opacity: 1; transform: translateY(0) scale(1) rotate(var(--r)); }
+}
+.polaroid img, .polaroid .ph { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.polaroid img { object-position: center 30%; background: #f3e3df; filter: sepia(.12) saturate(1.05); }
+.polaroid .ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: linear-gradient(135deg, #f9dede, #f3e7d3); color: var(--rosa-escuro); font-size: 2rem;
+}
+.polaroid .ph small { font-size: .8rem; color: var(--tinta); opacity: .6; font-family: system-ui, sans-serif; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: .95rem; color: var(--tinta); }
+
+/* ---------- Celular / telas estreitas: a carta é a estrela ---------- */
+@media (max-width: 960px) {
+  .palco { flex-direction: column; justify-content: flex-start; gap: 22px; padding: 20px 14px 44px; }
+  .fotos { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; width: 100%; position: relative; z-index: 1; padding: 4px 0; }
+  .polaroid { position: relative; left: auto; top: auto; width: clamp(88px, 27vw, 150px); padding: 5px 5px 20px; }
+  .polaroid figcaption { font-size: .75rem; bottom: 2px; }
+  .carta { height: min(74vh, 700px); }
+  @supports (height: 1dvh) { .carta { height: min(74dvh, 700px); } }
+  .carta-rolagem { padding: 16px 12px 22px; }
+}
+
+/* ---------- Botão de música + aviso ---------- */
+.btn-musica {
+  position: fixed; z-index: 20; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201, 68, 79, .35);
+  background: rgba(255, 255, 255, .75); color: var(--vermelho); font-size: 1.25rem; cursor: pointer;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 10px rgba(90, 50, 40, .15);
+}
+.btn-musica.tocando { animation: respirar 1.8s ease-in-out infinite; background: #fff; }
+.aviso {
+  position: fixed; z-index: 21; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+  max-width: 90vw; padding: 10px 16px; border-radius: 20px; background: rgba(90, 58, 51, .92); color: #fff;
+  font: .9rem/1.3 system-ui, sans-serif; text-align: center; opacity: 0; pointer-events: none; transition: .4s;
+}
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Respeitar "reduzir movimento" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
+  .coracoes { display: none; }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdf6f4">
+  <title>Para Sabrina ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Corações flutuando no fundo (criados pelo script.js) -->
+  <div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+  <!-- ========== TELA 1: ENVELOPE ========== -->
+  <main class="tela-inicial" id="telaInicial">
+    <button class="envelope-btn" id="envelopeBtn" type="button" aria-label="Abrir a carta para Sabrina">
+      <span class="envelope" id="envelope">
+        <span class="env-back"></span>
+        <span class="env-papel"><i></i><i></i><i></i></span>
+        <span class="env-frente"></span>
+        <span class="env-aba"></span>
+        <span class="env-selo">❤</span>
+      </span>
+    </button>
+    <p class="chamada">Para Sabrina, clique aqui! ❤️</p>
+  </main>
+
+  <!-- ========== TELA 2: CARTA + FOTOS ========== -->
+  <section class="cena" id="cena" aria-hidden="true">
+    <div class="palco">
+
+      <!-- Polaroids (o script.js cria elas a partir de fotos/foto1.jpg, foto2.jpg...) -->
+      <div class="fotos" id="fotosA"></div>
+
+      <article class="carta" id="carta">
+        <span class="canto c1">❤</span>
+        <span class="canto c2">❤</span>
+        <span class="canto c3">❤</span>
+        <span class="canto c4">❤</span>
+
+        <div class="carta-rolagem" tabindex="0">
+          <h1 class="titulo">Para o amor da minha vida...</h1>
+          <div class="ornamento" aria-hidden="true">❦ ❤ ❦</div>
+
+          <!-- ==========================================================
+               ✏️ MENSAGEM DA CARTA — edite apenas o texto dentro dos <p>.
+               Cada <p> é um parágrafo. Para criar outro, copie uma linha <p>...</p>.
+               Para destacar uma frase (centralizada, em vermelho), use <p class="destaque">.
+               ========================================================== -->
+          <div class="mensagem">
+            <p class="destaque">FELIZ 9 MESES MEU AMORRRR</p>
+
+            <p>OIi meu amor, fiz essa cartinha nesse modelo porque queria inovar e te surpreender KKKK. Felizzzz 9 meses meu amorrrrr, sei que já faz um tempo que  passou o dia e que estou lhe entregando isso muito atrasado, mas não queria perder a oportunidade de lhe dizer o quão estou feliz em te ter ao meu lado. Meu amor, no começo eu tava muito inseguro com a nossa relação, tinha muito medo que ela acabasse, pois você é minha primeira namorada e eu não sabia muito bem lidar com o nosso relacionamento. Mas, o tempo passou e você me mostrou o quão bom é ter alguém te ama de verdade ao seu lado. Hoje sou muito feliz por ter vc ao meu lado, vc não tem noção o quanto vc me faz feliz, por mais que as vezes a gnt fique arengando, saiba que eu te amoooooo muitooooo meu amorzinhooo.  Nós ainda iremos passar por muito coisa juntos meu amor, e eu irei continuar me esforçando para te fazer feliz e para que vc se sinta amada e cuidada.</p>
+
+            <p>Amor, eu sei que vc está muito preocupada com a prova do SSA1, neném eu te entendo, eu já passei por isso também. É realmente uma fase complicada que requere muita calma e concentração, você estudou bastante para fazer a prova meu amor, não permita que o nervosismo te atrapalhe na hora. Ore muito meu amor, Deus é bom e justo e irá reconhecer o seu esforço e te ajudar na hora da prova. Te desejo muita sorte gatinha, você é inteligente e irá conseguir se sair bem meu amor</p>
+
+            <p class="destaque">EU TE AMO MUITOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO</p>
+          </div>
+          <!-- ======================= FIM DA MENSAGEM ======================= -->
+
+          <div class="ornamento" aria-hidden="true">❦ ❤ ❦</div>
+          <p class="final">E que venham muitos outros meses ao seu lado. ❤️</p>
+        </div>
+      </article>
+
+      <div class="fotos" id="fotosB"></div>
+    </div>
+  </section>
+
+  <!-- Botão de música (opcional). O arquivo vai em audio/musica.mp3 -->
+  <button class="btn-musica" id="btnMusica" type="button" aria-label="Tocar música" aria-pressed="false" title="Música">♪</button>
+  <audio id="audio" src="audio/musica.mp3" loop preload="none"></audio>
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
